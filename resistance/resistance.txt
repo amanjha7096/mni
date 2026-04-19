@@ -1,7 +1,7 @@
 #include <LiquidCrystal_I2C.h>
-LiquidCrystal_I2C lcd(0x27, 16, 2);
+LiquidCrystal_I2C lcd(0x20, 16, 2);
 
-const float R2 = 10000.0; 
+const float R2 = 1000.0; 
 const int analogPin = A0; 
 const float Vin = 5.0; 
 
@@ -23,8 +23,8 @@ void loop() {
         lcd.print("Check Wiring");
         return;
     }
-    
-    float R1 = ((5 * R2) / Vout) - R2; 
+    //float R1 = ((Vin * R2) / Vout) - R2;
+    float R1 = (Vout * R2) / (Vin - Vout);  
     
     Serial.print("Measured Resistance R1: ");
     Serial.print(R1);
