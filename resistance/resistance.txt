@@ -1,0 +1,39 @@
+#include <LiquidCrystal_I2C.h>
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+const float R2 = 10000.0; 
+const int analogPin = A0; 
+const float Vin = 5.0; 
+
+void setup() {
+    Serial.begin(9600); 
+    lcd.init(); 
+    lcd.backlight(); 
+    lcd.setCursor(0, 0);
+    lcd.print("Resistance is");
+}
+
+void loop() {
+    int sensorValue = analogRead(analogPin); 
+    float Vout = (sensorValue * Vin) / 1023.0; 
+    
+    if (Vout == 0) {
+        Serial.println("Error: Vout is zero, check connections");
+        lcd.setCursor(0, 1);
+        lcd.print("Check Wiring");
+        return;
+    }
+    
+    float R1 = ((5 * R2) / Vout) - R2; 
+    
+    Serial.print("Measured Resistance R1: ");
+    Serial.print(R1);
+    Serial.println(" ohms");
+    
+    lcd.setCursor(0, 1);
+    lcd.print(R1);
+    lcd.print(" ohm    "); 
+    Serial.println(R1);
+    
+    delay(1000);
+}

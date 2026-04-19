@@ -1,0 +1,39 @@
+#define MQ135_PIN A0
+#define GREEN_LED 9
+#define YELLOW_LED 10
+#define RED_LED 11
+
+void setup() {
+  Serial.begin(9600);
+  
+  pinMode(GREEN_LED, OUTPUT);
+  pinMode(YELLOW_LED, OUTPUT);
+  pinMode(RED_LED, OUTPUT);
+}
+
+void loop() {
+  int value = analogRead(MQ135_PIN);
+
+  Serial.print("Air Quality Value: ");
+  Serial.println(value);
+
+  // Turn OFF all LEDs first
+  digitalWrite(GREEN_LED, LOW);
+  digitalWrite(YELLOW_LED, LOW);
+  digitalWrite(RED_LED, LOW);
+
+  if (value < 100) {
+    digitalWrite(GREEN_LED, HIGH);
+    Serial.println("Clean Air");
+  } 
+  else if (value <= 300) {
+    digitalWrite(YELLOW_LED, HIGH);
+    Serial.println("Moderate Air");
+  } 
+  else {
+    digitalWrite(RED_LED, HIGH);
+    Serial.println("Poor Air");
+  }
+
+  delay(1000);
+}

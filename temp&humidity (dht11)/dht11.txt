@@ -1,0 +1,18 @@
+#include<DHT.h> 
+#define DHTPIN 8 
+#define DHTYPE DHT11 
+DHT dht_obj(DHTPIN,DHTYPE); 
+void setup() { 
+Serial.begin(9600); 
+dht_obj.begin(); 
+} 
+void loop() { 
+float temp = dht_obj.readTemperature(); 
+Serial.print(" Temperature: "); 
+Serial.println(temp, 1);  
+Serial.print(" "); 
+float rel_hum = dht_obj.readHumidity(); 
+Serial.print(" Humidity  " ); 
+Serial.print(rel_humidity, 1); 
+delay(2000); 
+} 

@@ -1,0 +1,29 @@
+int sensorPin = A0;
+int sensorValue = 0;
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  sensorValue = analogRead(sensorPin);
+
+  Serial.print("Air Quality Value: ");
+  Serial.println(sensorValue);
+
+  // Simple AQI classification
+  if (sensorValue < 200) {
+    Serial.println("Good Air 😊");
+  }
+  else if (sensorValue < 400) {
+    Serial.println("Moderate Air 😐");
+  }
+  else if (sensorValue < 600) {
+    Serial.println("Unhealthy 😷");
+  }
+  else {
+    Serial.println("Very Hazardous ☠️");
+  }
+
+  delay(1000);
+}

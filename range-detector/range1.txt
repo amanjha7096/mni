@@ -1,0 +1,36 @@
+int dist_cm = 0;
+
+long readUltrasonicDistance(int triggerPin, int echoPin)
+{
+  pinMode(triggerPin, OUTPUT);  // Clear the trigger
+  digitalWrite(triggerPin, LOW);
+  delayMicroseconds(2);
+  // Sets the trigger pin to HIGH state for 10 microseconds
+  digitalWrite(triggerPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(triggerPin, LOW);
+  pinMode(echoPin, INPUT);
+  // Reads the echo pin, and returns the sound wave travel time in microseconds
+  return pulseIn(echoPin, HIGH);
+}
+void setup()
+{
+  Serial.begin(9600);
+  pinMode(12,OUTPUT);
+}
+
+void loop()
+{
+  // measure the ping time in cm
+  dist_cm = 0.0173 * readUltrasonicDistance(4, 8);
+  Serial.print(dist_cm);
+  Serial.println("cm");
+  if(dist_cm<20)
+  {
+    digitalWrite(12,HIGH);
+    delay(100);
+  }
+  else
+    digitalWrite(12,LOW);
+    delay(1000); // Wait for 100 millisecond(s)
+}

@@ -1,0 +1,23 @@
+#include <LiquidCrystal_I2C.h>
+LiquidCrystal_I2C lcd(0x20,16,2);  //  I2C module address is set as 0x3F and LCD has 16 chars and 2 line display
+void setup() {
+  lcd.init();
+  lcd.clear();         
+  lcd.backlight();      // Make sure backlight is on
+  
+  // Print a message.
+  lcd.setCursor(4,0);   //Set cursor to character 4 on line 0
+  lcd.print("Hello world!");
+    
+}
+void loop()
+ {
+  int digcount=analogRead(A3);
+  float Vout=digcount*5.0/1023;
+  lcd.clear();
+  lcd.setCursor(0,0);
+  lcd.print("Voltage is");
+  lcd.setCursor(0,1);
+ lcd.print(Vout);
+ delay(5000);
+}
